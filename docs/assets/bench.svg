@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 830" preserveAspectRatio="none">
+<defs>
+<pattern id="dash" width="17" height="17" patternUnits="userSpaceOnUse"><path d="M1 0v7" stroke="#7ababe" stroke-width="2"/></pattern>
+<g id="bolt" stroke="#061923" stroke-width="3"><circle cy="4" r="13" fill="#192c37"/><path d="M-14 0L-7-12H7L14 0 7 12H-7Z" fill="#799298"/><circle r="6" fill="#172f3a"/><path d="M-8 -8l5-3h7" stroke="#acc3bf"/></g>
+<g id="cross" stroke="#7ababe" fill="none"><circle r="7"/><path d="M-18 0h36M0-18v36"/></g>
+<g id="coil" fill="none" stroke-linecap="round"><path id="wire" d="M0 0Q-120 128 -25 183T60 44Q0-60-72 74T0 207Q76 187 45 68T-105 33" stroke-width="16" stroke="#071722"/><use href="#wire" stroke="#257788" stroke-width="10"/><use href="#wire" stroke="#50a1ab" stroke-width="2" transform="translate(-2 -2)"/></g>
+</defs>
+<g opacity=".35" fill="none" stroke="#61949f">
+<rect x="22" y="21" width="1456" height="788" rx="4"/>
+<rect x="23" y="21" width="1454" height="10" stroke="none" fill="url(#dash)"/>
+<circle cx="750" cy="376" r="320" stroke-dasharray="14 12"/>
+<circle cx="750" cy="376" r="305" stroke-dasharray="1 9" stroke-width="4"/>
+<path d="M750 41V704M384 376h730" stroke-dasharray="34 9 2 9"/>
+<use href="#cross" x="431" y="376"/><use href="#cross" x="1069" y="376"/><use href="#cross" x="750" y="56"/>
+<use href="#cross" x="255" y="275"/><use href="#cross" x="1245" y="555"/>
+</g>
+<g stroke-linecap="round" stroke-linejoin="round" stroke="#06131e" stroke-width="4">
+<use href="#coil" transform="translate(1492 108) rotate(28)"/>
+<g transform="translate(1135 -58) rotate(21)">
+<rect width="143" height="170" x="4" y="6" rx="4" fill="#04111b" opacity=".5"/>
+<path d="M0 0H142V138L115 168H0Z" fill="#e1cf6b"/>
+<path d="M115 168l-1-30h28" fill="#fff192"/>
+<g stroke="#354655" stroke-width="3" fill="none">
+<path d="M20 88Q39 47 82 76T99 122Q76 157 39 134T43 83Q79 67 86 104T50 117Q40 94 65 96L69 106M20 104l6 19M89 66l15 10M107 84l4 15M30 146l12 6"/>
+<path d="M117 93q-10-25-40-45m6 11-7-12 15 3M25 51l24-12M23 41l27 7"/>
+</g></g>
+<g transform="translate(-47 575) rotate(-17)">
+<rect width="224" height="380" x="11" y="10" rx="3" fill="#020f1b" opacity=".6"/>
+<path fill="#316080" d="M0 0h221l4 378H0Z"/>
+<g fill="none" stroke="#a2cde1" opacity=".73" stroke-width="2">
+<path d="M11 12h199v333H11zM22 30h77m-77 8h35m76-10h50M45 145h120v29H45zm14-3v-14h90v14m-83-15V85a38 38 0 0176 0v42m-42-87v165M30 68v113m-7-8h14M21 66h17M155 56h32v61h-34M52 202h120m-100 10h139M52 225h110"/><circle cx="106" cy="94" r="19"/>
+</g>
+<g transform="translate(196 80) rotate(26)"><path fill="#e09348" d="M0 0L10-32 19 0v255H0Z"/><path fill="#ffe1a0" d="M0 0L10-32 19 0Z"/><path d="M7-23l3-9 3 9ZM6 3v245" stroke="#633729" stroke-width="3"/></g>
+</g>
+<use href="#bolt" transform="translate(183 540) rotate(25)"/><use href="#bolt" transform="translate(229 567) scale(.8)"/>
+<use href="#bolt" transform="translate(1230 693) rotate(13)"/>
+<g transform="translate(1460 752) rotate(18)">
+<path d="M-250 60Q-263 14-181 5Q-172-24-115 0Q-57-57 34-28L96 64Z" fill="#3ba443"/>
+<path fill="#89dc42" d="M-236 53q-13-24 63-35l39-9-13 12 103-24-9 59Z"/>
+<path fill="#4d848e" d="M-40-174H30v71L106 4Q117 48-5 48T-115 4L-40-103Z"/>
+<path fill="#86dd33" d="M-59-63Q-37-52-12-63T43-67L94 7Q94 39-6 39T-103 6Z"/>
+<path fill="#85a6aa" d="M-50-185h91v21h-91z"/>
+<path d="M-30-142v44l-47 79M-82-9l-5 10M-42-178h55" fill="none" stroke="#bce7e1" stroke-width="7"/>
+<path d="M27-86h-18m30 18h-14m28 18h-20m31 18h-13" fill="none"/>
+<g fill="#c6ff64" stroke="#4aa14c" stroke-width="2"><circle cx="-24" cy="-36" r="8"/><circle cx="-1" cy="-14" r="12"/><circle cx="-48" cy="15" r="6"/><circle cx="-202" cy="-18" r="8"/><ellipse cx="-253" cy="0" rx="11" ry="6"/></g>
+</g>
+<g transform="translate(-12 312) rotate(-28)">
+<path fill="#65808d" d="M0 0h25v144H0Z"/><path d="M0 0l6-42h12l7 42Z" fill="#acbfbe"/>
+<rect x="-16" y="132" width="57" height="163" rx="22" fill="#ab5042"/><path d="M-6 161v102M10 161v115M27 161v103" stroke="#66393a" stroke-width="7"/><rect x="-17" y="121" width="60" height="21" rx="6" fill="#233546"/>
+</g>
+</g></svg>

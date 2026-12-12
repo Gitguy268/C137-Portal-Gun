@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>C-137 Portal Gun • Interactive Prop Lab</title>
+    <meta
+      name="description"
+      content="Inspect a non-firing C-137 cosplay prop in 3D. Explore 11 blueprint sheets, printable parts, assembly notes and original sound effects."
+    />
+    <link rel="icon" href="assets/portal.svg" />
+    <link rel="stylesheet" href="styles/lab.css" />
+  </head>
+  <body>
+    <header>
+      <a href="#workbench" class="brand"><img src="assets/portal.svg" alt="" />C-137 <span>LAB</span></a>
+      <nav aria-label="Guide">
+        <a href="#workbench" data-icon="box">Workbench</a>
+        <a href="#blueprints" data-icon="plan">Blueprints</a>
+        <a href="#assembly" data-icon="tool">Assembly</a>
+        <a href="#simulator" data-icon="pulse">Simulator</a>
+      </nav>
+      <a href="#downloads" class="primary" data-icon="download">Downloads</a>
+    </header>
+    <main id="lab">
+      <div class="art" aria-hidden="true"></div>
+      <div class="heading">
+        <div class="kicker"><i></i> C-137 &nbsp; / &nbsp; PROP REPLICA</div>
+        <h1>Portal <span>Gun</span></h1>
+        <div class="spec">
+          1:1 SCALE &nbsp; • &nbsp; <span id="size">205 mm</span> &nbsp; • &nbsp; NON-FIRING
+        </div>
+      </div>
+      <div id="stage">
+        <canvas
+          tabindex="0"
+          aria-label="Portal gun model. Arrow keys rotate. Plus and minus zoom. Use Parts to select a component."
+        ></canvas>
+        <div id="status" role="status">Calibrating dimensions…</div>
+        <svg id="leaders" aria-hidden="true"></svg>
+        <div id="labels"></div>
+      </div>
+      <div id="options">
+        <button id="units" aria-label="Switch between millimetres and inches"><b>mm</b><b>in</b></button>
+        <button data-icon="help" aria-label="Help and troubleshooting" data-page="help"></button>
+      </div>
+      <div class="camera">
+        <button data-icon="plus" aria-label="Zoom in" id="plus"></button>
+        <button data-icon="minus" aria-label="Zoom out" id="minus"></button>
+        <button data-icon="reset" aria-label="Reset view" id="reset"></button>
+        <button data-icon="expand" aria-label="Expand workbench" id="expand"></button>
+      </div>
+      <div class="dock">
+        <button id="parts" data-icon="stack" data-page="parts">Parts</button>
+        <label class="slider"
+          ><span data-icon="explode">Explode</span
+          ><input
+            type="range"
+            min="0"
+            max="100"
+            value="0"
+            id="explode"
+            aria-label="Explode components"
+          /><output for="explode">0%</output></label
+        >
+        <button id="xray" data-icon="scan" aria-pressed="false">X-Ray</button>
+        <button id="tags" data-icon="tag" aria-pressed="true">Labels</button>
+      </div>
+      <div class="hint">
+        <span data-icon="mouse">Drag to rotate</span><span>Scroll to zoom</span
+        ><span>Select a part to inspect</span>
+      </div>
+      <aside id="panel" hidden aria-labelledby="panelTitle">
+        <div class="panelHead">
+          <h2 tabindex="-1" id="panelTitle"></h2>
+          <button id="close" data-icon="close" aria-label="Close panel"></button>
+        </div>
+        <div id="content"></div>
+      </aside>
+    </main>
+    <script type="module" src="scripts/lab.js"></script>
+  </body>
+</html>

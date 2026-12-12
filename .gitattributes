@@ -1,0 +1,5 @@
+*.pdf binary
+*.stl binary
+*.blend binary
+*.glb binary
+docs/scripts/three.min.js linguist-vendored -diff
