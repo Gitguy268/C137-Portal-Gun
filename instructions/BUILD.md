@@ -4,7 +4,7 @@ This is a non-firing display prop. All light is from LEDs and the screen. The fr
 
 ## Prepare
 
-- Use the 15 STLs once each. Import in millimetres. Drop each part to the print bed individually. Preserve the supplied scale. The tray measures 161 × 88 × 33 mm.
+- Open the five 3MF plates in models/print. Each uses one filament and fits a 220 × 220 mm bed with every part lying flat. For another bed size, use the STLs ending in -print once each. The files in models/stl keep their assembled positions for editing. Import in millimetres. Preserve the supplied scale. The tray measures 161 × 88 × 33 mm.
 - Use grey PLA for the body, grip, seats and collar. Use charcoal for the fascia and rings, green translucent PETG for the three discs and dome, and frosted translucent material for the core. Plan for a 0.4 mm nozzle and 0.2 mm layers as starting points. Test optical diffusion and fit before a full run.
 - Have compatible plastic adhesive for permanent joints, removable low-tack seam tape, two 1 mm thick removable foam pads and a metric ruler. Leave the cover removable.
 - E1 is the M5StickS3 K150, 48 × 24 × 15 mm, with 1.14-inch 135 × 240 display, two programmable keys, built-in speaker and 250 mAh battery. E2 is Unit RGB U003, 32 × 24 × 8 mm with three SK6812 LEDs. Use a straight keyed HY2.0-4P lead. The nominal supplied length is 200 mm. Module dimensions come from the [manufacturer](../references/SOURCES.md). The screen position, key detail and cable curve are schematic.
@@ -12,7 +12,7 @@ This is a non-firing display prop. All light is from LEDs and the screen. The fr
 ## Align the body
 
 1. Print BP-11 on landscape A4 or Letter at 100%. Measure between the outer ticks of the 50 mm ruler. Verify the cover pattern measures 147 × 88 mm and the fascia is 82 × 29 mm. Resolve scaling errors before using the sheet.
-2. Print the tray floor down and cover flat. Orient the grip on its flat mounting face with support for the sweep. Print the dome open end down and the core on its wide foot. The dome roof and core overhangs may require support. Try a short test ring first. Keep faces flat and clean.
+2. Print the tray floor down and cover flat. The print files already place the grip on its flat mounting face, the dome open end down and the core on its wide foot. Support the sweep of the grip. The dome roof and core overhangs may require support. Try a short test ring first. Keep faces flat and clean.
 3. Put the flat end of 01 to the left when viewed from above. In BP-05 and BP-08, X increases toward the rounded rear. X zero is 83 mm from the flat tray end. Y zero is the width centre. Negative Y points toward the USB edge. The outside bottom is Z zero.
 4. Bond 06 underneath at (+53, 0). Align the broad top face with the tray and sweep the free end toward the rear. Bond 07 at (+36, −3) and 08 at (−26, 0) on the 3 mm floor. The small seat is 14 mm high and the light seat 19 mm high. Confirm both land flat before bonding.
 5. Centre 03 on the flat face with its lower edge 3 mm above the base. Place ring centres at 13, 39 and 65 mm across the fascia, halfway up. Centre the three 17 mm discs on the rings. Use BP-10 for paint. Leave pads, mating faces, ports and optical surfaces clear.
@@ -41,7 +41,7 @@ Power down before connecting the keyed lead to the RGB **input**. The output rem
 | Yellow | G9 | LED data in |
 | White | G10 | Unused |
 
-Check C-137 at startup. Tap key A once for a 1.1 second light pulse with a 750 ms synthesized sweep. Double tap to cycle C-137, C-500, E-616 and F-042. Hold to cycle volume 0–4. Triple tap or press B for brightness 1–4. Wait for the click sequence to resolve. After 60 seconds of inactivity the LEDs and backlight turn off. This is a reduced-power idle state and the processor stays awake. Use A to wake. Settings reset on restart.
+Check C-137 at startup. Tap key A once for a 1.1 second light pulse with a 750 ms synthesized sweep. Double tap to cycle C-137, C-500, E-616 and F-042. Hold to cycle volume 0–4. Triple tap or press B for brightness 1–4. Wait for the click sequence to resolve. After 60 seconds of inactivity the LEDs and backlight turn off. This is a reduced-power idle state and the processor stays awake. The first press of A or B only wakes the prop. Destination, volume and brightness are saved and return after a restart. Saving and waking are compiled but not yet tested on a device.
 
 ## Fit and service
 

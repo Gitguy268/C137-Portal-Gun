@@ -469,6 +469,17 @@ small {
 #content p {
   line-height: 1.6;
 }
+#content .shopping {
+  padding-left: 18px;
+}
+#content .shopping li {
+  margin: 0 0 12px;
+}
+#content .shopping a {
+  display: inline;
+  padding: 0;
+  border: 0;
+}
 #content label {
   display: block;
   margin: 15px 0;
