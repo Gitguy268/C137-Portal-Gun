@@ -6,6 +6,8 @@ A non-firing, life-size cosplay and display prop with a glowing dry chamber, red
 
 **Prototype status** — The electronic module envelopes and mesh geometry have been checked digitally. The firmware compiles. The project still needs a physical test print, plug and cable fit check, and bench test of light, sound, controls and idle behaviour. Start with the paper check and a dry fit.
 
+![The prop in the 3D workbench of the guide](docs/screenshot.jpg)
+
 ## Explore
 
 Drag the model, pinch or scroll to zoom, and select any component or its label. Use the Parts list for keyboard access, arrow keys on the model to rotate, + and − to zoom and Escape to return. The exploded view separates the parts. X-Ray reveals the controller, light unit and supports. The simulator plays an original synthesized sweep after activation.
