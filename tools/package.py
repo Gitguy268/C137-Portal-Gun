@@ -11,6 +11,7 @@ with ZipFile(dest / "C137.zip", "w", ZIP_DEFLATED) as z:
                 ".blend",
                 ".glb",
                 ".stl",
+                ".3mf",
                 ".svg",
                 ".pdf",
                 ".ino",
@@ -23,5 +24,7 @@ with ZipFile(dest / "C137.zip", "w", ZIP_DEFLATED) as z:
         if Path(name).exists():
             z.write(name)
 Path("docs/scripts/files.json").write_text(
-    json.dumps(sorted(f.name for f in dest.glob("[0-9]*.stl")))
+    json.dumps(
+        sorted(f.name for f in dest.iterdir() if f.suffix in [".stl", ".3mf"])
+    )
 )

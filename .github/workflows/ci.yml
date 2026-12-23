@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  geometry:
+    name: Models and drawings
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: tests/requirements.txt
+      - run: pip install -r tests/requirements.txt
+      - run: python tests/geometry.py
+
+  site:
+    name: Website
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: tests/requirements.txt
+      - run: pip install -r tests/requirements.txt
+      - run: python -m playwright install --with-deps chromium
+      - name: Browser test
+        run: |
+          python -m http.server 8137 --bind 127.0.0.1 --directory docs 2>/dev/null &
+          curl -s --retry 10 --retry-connrefused -o /dev/null http://127.0.0.1:8137/
+          python tests/site.py
+
+  firmware:
+    name: Firmware
+    runs-on: ubuntu-latest
+    env:
+      ARDUINO_BOARD_MANAGER_ADDITIONAL_URLS: https://static-cdn.m5stack.com/resource/arduino/package_m5stack_index.json
+    steps:
+      - uses: actions/checkout@v7
+      - uses: arduino/setup-arduino-cli@v2
+        with:
+          version: 1.6.0
+      # Keep these versions in step with instructions/BUILD.md.
+      - run: arduino-cli core update-index
+      - run: arduino-cli core install m5stack:esp32@3.3.10
+      - run: arduino-cli lib install M5GFX@0.3.1 M5Unified@0.3.1 "Adafruit NeoPixel@1.16.0"
+      - run: arduino-cli compile --warnings all -b m5stack:esp32:m5stack_sticks3 firmware/Portal

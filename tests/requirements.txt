@@ -1,0 +1,12 @@
+lxml==6.2.1
+manifold3d==4.0.0
+networkx==3.7
+numpy==2.5.5
+playwright==1.66.0
+pymupdf==2.3
+pypdf==7.4.2
+reportlab==5.2.0
+scipy==1.18.1
+shapely==2.2.0
+svglib==2.6.0
+trimesh==5.2.6

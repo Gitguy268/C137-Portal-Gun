@@ -20,6 +20,8 @@ with sync_playwright() as pw:
     page.goto(url)
     expect(get("#labels button")).to_have_count(4)
     assert page.evaluate('matchMedia("(prefers-reduced-motion: reduce)").matches')
+    image = get('meta[property="og:image"]').get_attribute("content")
+    assert Path("docs/assets", image.split("/assets/")[1]).exists()
     page.focus("canvas")
     for key in ["ArrowDown", "ArrowRight", "+", "-"]:
         page.keyboard.press(key)
@@ -72,7 +74,7 @@ with sync_playwright() as pw:
     expect(get("#state")).to_contain_text("Back in F-042")
     click('header a[href="#downloads"]')
     links = get("#content a[download]").evaluate_all("els=>els.map(e=>e.href)")
-    assert len(set(links)) == 42, len(links)
+    assert len(set(links)) == 62, len(links)
     for link in links:
         r = page.request.get(link)
         assert (
@@ -89,6 +91,12 @@ with sync_playwright() as pw:
         click("#close")
         click("[data-page=help]")
         click("#close")
+        click('header a[href="#downloads"]')
+        click('#content a[href="#shopping"]')
+        expect(get("#panelTitle")).to_have_text("Shopping list")
+        expect(get(".shopping li")).to_have_count(13)
+        assert "undefined" not in get(".shopping").inner_text()
+        assert get("#panel").evaluate("e=>e.scrollWidth<=e.clientWidth+1"), width
         for href in ["assembly", "blueprints", "simulator", "downloads"]:
             click('header a[href="#' + href + '"]')
             expect(get("#panelTitle")).to_have_text(href.title())

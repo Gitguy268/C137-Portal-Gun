@@ -35,7 +35,7 @@ const steps = [
   [
     'Prepare the shell',
     4,
-    'Print 01 and 02 in grey PLA. Place both flat faces on the bed, with the tray open upward. Dry-fit the lift-off cover. The window belongs at the rounded end.',
+    'Print the two grey plates. They hold 01 and 02 flat on the bed, with the tray open upward. Dry-fit the lift-off cover. The window belongs at the rounded end.',
   ],
   [
     'Fit grip and seats',
@@ -75,11 +75,12 @@ const steps = [
   [
     'Test the prop',
     1,
-    'Tap the exposed A key for a pulse. Double tap to travel, hold to cycle volume and triple tap for brightness. Check that the lights dim to off after one idle minute. Lift the cover for USB access. No actual interdimensional travel expected.',
+    'Tap the exposed A key for a pulse. Double tap to travel, hold to cycle volume and triple tap for brightness. Check that the lights dim to off after one idle minute and that the next press only wakes the prop. Lift the cover for USB access. No actual interdimensional travel expected.',
   ],
 ]
 const titles = await (await fetch('scripts/sheets.json')).json()
 const files = await (await fetch('scripts/files.json')).json()
+const filament = await (await fetch('scripts/filament.json')).json()
 const groups = {
   '03': 'Front lights',
   '04': 'Outer casing',
@@ -177,6 +178,7 @@ function assembly(n) {
       (n > 1 ? '<a class="action" href="#assembly-' + (n - 1) + '">Back</a> ' : '') +
       (n < steps.length ? '<a class="primary" href="#assembly-' + (n + 1) + '">Next step →</a>' : '') +
       sheetLink(s) +
+      (n === 1 ? row('shopping', 'Shopping list') : '') +
       row('help', 'Troubleshooting'),
   )
   $('step').onchange = (e) => (location.hash = 'assembly-' + e.target.value)
@@ -331,16 +333,48 @@ function printGuide() {
         : 'Enter a positive length.'
   }
 }
+const fileLinks = (test) => files.filter(test).map((f) => link(f)).join('')
+function shopping() {
+  const doc = (url, label) => '<a href="https://docs.m5stack.com/en/' + url + '">' + label + ' ↗</a>'
+  const grams = (colour) => ' At most ' + filament[colour] + ' g.'
+  const items = [
+    ['1 × M5StickS3, K150', 'Controller with the screen, speaker, buttons and battery. ' + doc('core/StickS3', 'Specifications')],
+    ['1 × Unit RGB, U003', 'Three LEDs that light the chamber. ' + doc('unit/Unit_RGB', 'Specifications')],
+    ['1 × Grove cable, HY2.0-4P', 'Straight, four wires, about 200 mm. Check whether one comes with the RGB unit.'],
+    ['1 × USB-C data cable', 'Loads the firmware and charges the battery. A charge-only cable will not work.'],
+    ['Grey PLA', 'Shell, cover, grip, seats and collar.' + grams('grey')],
+    ['Charcoal PLA', 'Front panel and three rings.' + grams('charcoal')],
+    ['Translucent green PETG', 'Dome and three lenses.' + grams('green')],
+    ['Frosted translucent PETG', 'Chamber core.' + grams('frosted')],
+    ['2 × foam pad, 1 mm, removable', 'Hold the controller and the RGB unit on their seats.'],
+    ['Plastic adhesive', 'For the permanent joints. It must suit both PLA and PETG.'],
+    ['Low-tack tape', 'Holds the cover and masks the paint.'],
+    ['Primer and satin paint', 'Colours are on BP-10. Not needed if you print in colour.'],
+    ['Metric ruler', 'Checks the 50 mm line on BP-11.'],
+  ]
+  open(
+    'Shopping list',
+    '<ul class="shopping">' +
+      items.map(([name, note]) => '<li><b>' + name + '</b><br>' + note + '</li>').join('') +
+      '</ul><p>Weights are for solid parts without supports. Normal infill uses less.</p>' +
+      sheetLink(10) +
+      row('downloads', 'Print files') +
+      row('assembly-1', 'Start building'),
+  )
+}
 function downloads() {
   open(
     'Downloads',
     '<a class="primary" download href="downloads/C137.zip">Download build kit ↓</a><p>All drawings, printable parts, editable model, firmware and build notes.</p>' +
+      row('shopping', 'Shopping list') +
       row('print', 'Print assistant') +
       link('C137.pdf', 'All 11 drawings · PDF') +
       link('C137.blend', 'Blender master') +
       link('C137.glb', 'Assembled GLB') +
       link('Portal.ino', 'Firmware') +
-      '<details><summary>Individual drawings</summary>' +
+      '<details><summary>Print plates · 3MF</summary><p>Each plate uses one filament and is laid out for a 220 × 220 mm bed.</p>' +
+      fileLinks((f) => f.endsWith('.3mf')) +
+      '</details><details><summary>Individual drawings</summary>' +
       titles
         .map(
           (t, i) =>
@@ -354,8 +388,10 @@ function downloads() {
             '</div>',
         )
         .join('') +
-      '</details><details><summary>Printable components · STL</summary>' +
-      files.map((f) => link(f)).join('') +
+      '</details><details><summary>Single parts, flat on the bed · STL</summary>' +
+      fileLinks((f) => f.endsWith('-print.stl')) +
+      '</details><details><summary>Single parts, in assembled position · STL</summary>' +
+      fileLinks((f) => f.endsWith('.stl') && !f.endsWith('-print.stl')) +
       '</details>' +
       row('help', 'Troubleshooting and credits') +
       '<a href="https://github.com/Gitguy268/C137-Portal-Gun">GitHub repository ↗</a>',
@@ -407,6 +443,7 @@ function route() {
     'help',
     'print',
     'downloads',
+    'shopping',
     'part',
   ].includes(page)
   cancelAnimationFrame(raf)
@@ -433,6 +470,7 @@ function route() {
   if (page === 'print') return printGuide()
   if (page === 'downloads') return downloads()
   if (page === 'help') return help()
+  if (page === 'shopping') return shopping()
   if (page === 'part' && Object.hasOwn(groups, id)) {
     const index = steps.findIndex((s) => s[1] === n)
     return open(

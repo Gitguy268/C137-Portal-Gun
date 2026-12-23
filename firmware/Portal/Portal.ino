@@ -1,7 +1,9 @@
 #include <M5Unified.h>
 #include <Adafruit_NeoPixel.h>
+#include <Preferences.h>
 
 Adafruit_NeoPixel chamber(3, 9, NEO_GRB + NEO_KHZ800);
+Preferences settings;
 const char *destinations[] = {"C-137", "C-500", "E-616", "F-042"};
 const uint8_t masks[] = {63,6,91,79,102,109,125,7,127,111};
 int destination = 0, volume = 2, brightness = 3;
@@ -37,6 +39,10 @@ void setup() {
   M5.Display.setRotation(1);
   M5.Speaker.begin();
   chamber.begin();
+  settings.begin("portal");
+  destination = constrain(settings.getInt("dest", destination), 0, 3);
+  volume = constrain(settings.getInt("volume", volume), 0, 4);
+  brightness = constrain(settings.getInt("light", brightness), 1, 4);
   float phase = 0;
   for (int i=0; i<12000; i++) {
     float t = i/16000.f;
@@ -53,14 +59,14 @@ void loop() {
   auto &key = M5.BtnA;
   if (key.wasHold() || key.wasDecideClickCount() || M5.BtnB.wasClicked()) {
     lastInput = now;
-    saving = false;
-    if (key.wasHold()) volume = (volume+1)%5;
-    else if (key.wasDoubleClicked()) destination = (destination+1)%4;
+    if (saving) saving = false; // The first press only wakes the prop.
+    else if (key.wasHold()) settings.putInt("volume", volume = (volume+1)%5);
+    else if (key.wasDoubleClicked()) settings.putInt("dest", destination = (destination+1)%4);
     else if (key.wasSingleClicked()) {
       start = now;
       active = true;
       if (volume) M5.Speaker.playRaw(wave,12000,16000,false,1,0,true);
-    } else brightness = brightness%4 + 1;
+    } else settings.putInt("light", brightness = brightness%4 + 1);
     refresh();
   }
   if (now-lastInput >= 60000) {
