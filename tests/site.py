@@ -73,6 +73,8 @@ with sync_playwright() as pw:
     click("#go")
     expect(get("#state")).to_contain_text("Back in F-042")
     click('header a[href="#downloads"]')
+    # The page changes on hashchange, which can come after the click returns.
+    expect(get("#content a[download]").nth(1)).to_be_visible()
     links = get("#content a[download]").evaluate_all("els=>els.map(e=>e.href)")
     assert len(set(links)) == 62, len(links)
     for link in links:
